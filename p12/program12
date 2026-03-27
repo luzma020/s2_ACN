@@ -1,0 +1,41 @@
+#!/bin/bash
+
+read -p "Enter coefficient a: " a
+read -p "Enter coefficient b: " b
+read -p "Enter coefficient c: " c
+
+if [ $a -ne 0 ]
+then
+    d=$((b*b - 4*a*c))
+
+    p=$((2*a))
+    f=$((-b))
+
+    if [ $d -lt 0 ]
+    then
+        d1=$(( -d ))
+        s=$(echo "scale=2; sqrt($d1)" | bc)
+
+        echo "First root is:"
+        echo "($f + ${s}i) / $p"
+
+        echo "Second root is:"
+        echo "($f - ${s}i) / $p"
+
+    elif [ $d -eq 0 ]
+    then
+        res=$(echo "scale=2; $f / $p" | bc)
+        echo "The root is: $res"
+
+    else
+        s=$(echo "scale=2; sqrt($d)" | bc)
+        res1=$(echo "scale=2; ($f + $s) / $p" | bc)
+        res2=$(echo "scale=2; ($f - $s) / $p" | bc)
+
+        echo "The first root is: $res1"
+        echo "The second root is: $res2"
+    fi
+
+else
+    echo "Coefficient of x^2 cannot be 0"
+fi
